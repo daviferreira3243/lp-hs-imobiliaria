@@ -116,13 +116,13 @@ header:not(.solido) .nav-links a{color:#fff}
 @media(min-width:960px){.hero-grid{grid-template-columns:1.55fr 1fr}}
 .corretor{display:none;position:relative;margin:0}
 @media(min-width:960px){.corretor{display:block}}
-.corretor-foto{border-radius:22px;overflow:hidden;border:4px solid rgba(255,255,255,.9);box-shadow:0 24px 60px rgba(0,0,0,.45);aspect-ratio:2/2.95;max-width:340px;margin-left:auto}
-.corretor-foto img{width:100%;height:100%;object-fit:cover;object-position:100% 0}
-.corretor figcaption{position:absolute;left:-10px;bottom:28px;background:#fff;color:var(--texto);border-radius:14px;padding:12px 16px;box-shadow:0 12px 30px rgba(0,0,0,.3);line-height:1.3}
+.corretor-foto{max-width:470px;margin-left:auto}
+.corretor-foto img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 36px rgba(0,0,0,.45));-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.corretor figcaption{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center;bottom:40px;background:#fff;color:var(--texto);border-radius:14px;padding:12px 16px;box-shadow:0 12px 30px rgba(0,0,0,.3);line-height:1.3}
 .corretor figcaption b{font-family:var(--serif);font-size:1.15rem;color:var(--verde-noite);display:block}
 .corretor figcaption span{font-size:.82rem;color:var(--texto-suave)}
 .corretor-mini{display:flex;align-items:center;gap:12px;margin-top:28px}
-.corretor-mini img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:68% 15%;border:2px solid #fff}
+.corretor-mini img{width:auto;height:72px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
 .corretor-mini b{display:block;font-size:.98rem}
 .corretor-mini span{font-size:.82rem;opacity:.85}
 @media(min-width:960px){.corretor-mini{display:none}}
@@ -350,13 +350,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span><svg><use href="#i-check"/></svg>CRECI-SP 38.654-J</span>
     </div>
     <div class="corretor-mini">
-      <img src="henrique.png" alt="Henrique, corretor da HS Imóveis Rurais">
-      <div><b>Henrique</b><span>Corretor responsável · CRECI 49.561-F</span></div>
+      <img src="corretores.webp" alt="Suely, do comercial, e Henrique, corretor da HS Imóveis Rurais">
+      <div><b>Suely e Henrique</b><span>Comercial · Corretor CRECI 49.561-F</span></div>
     </div>
    </div>
    <figure class="corretor">
-     <div class="corretor-foto"><img src="henrique.png" alt="Henrique, corretor responsável da HS Imóveis Rurais"></div>
-     <figcaption><b>Henrique</b><span>Corretor responsável · CRECI 49.561-F</span></figcaption>
+     <div class="corretor-foto"><img src="corretores.webp" alt="Suely, do comercial, e Henrique, corretor responsável da HS Imóveis Rurais"></div>
+     <figcaption><b>Suely e Henrique</b><span>Comercial · Corretor responsável, CRECI 49.561-F</span></figcaption>
    </figure>
   </div>
 </section>
@@ -649,10 +649,8 @@ const imoveis = [
   [52,'Fazenda','Cruzília','MG','12.000.000','751970f7ddb3bff54697a6a73ec7cb2d.jpg',1],
   [160,'Sítio','Monteiro Lobato','SP','1.150.000','43319d10f4bab8ac82d76964e4f305a7.jpg',1],
   [141,'Fazenda','Resende','RJ','5.500.000','0d43567b05580267c584c5824da5367e.jpeg',1],
-  [112,'Chácara','São José dos Campos','SP','499.000','6dcd40b0c2bd2a68dd6126cb1458c647.jpg',1],
   [116,'Áreas','Paraibuna','SP','230.000','f209680b2d58ab404aa74939c6c62e7d.jpg'],
   [136,'Chácara','São José dos Campos','SP','400.000','98a0fbbe30de2cecf6da563201e04754.jpg'],
-  [162,'Chácara','Caçapava','SP','750.000','4ed7f3a9ff984862f3581ed810a19de4.jpg'],
   [96,'Áreas','São José dos Campos','SP','820.000','96c5e9a7c07be3889f13cc66fdbc8166.jpg'],
   [164,'Sítio','Natividade da Serra','SP','850.000','309e14cdad91f2f135d46bff6eb04c1b.jpg'],
   [138,'Chácara','São José dos Campos','SP','880.000','42c447bb97be1e4dcf3ed05e3f4c85d1.jpg'],
@@ -665,13 +663,11 @@ const imoveis = [
   [142,'Chácara','São José dos Campos','SP','1.200.000','805f5adc80e9fc2cc444f82d018aaa18.jpg'],
   [14,'Sítio','São José dos Campos','SP','1.350.000','26b75d25ec90eeed3fda84396fa37e07.jpg'],
   [49,'Sítio','Jacareí','SP','1.350.000','b6f1fd7238251dc0e85d33e8e12d16ea.jpg'],
-  [107,'Sítio','Paraibuna','SP','1.350.000','794b75fdd492ed441cc84e2b076f76a0.jpg'],
   [135,'Sítio','Jacareí','SP','1.400.000','caefe3161a18c7738cd6f178c962c73f.jpg'],
   [59,'Sítio','São José dos Campos','SP','1.430.000','2a0f93a029d8866a9f4f299220e00e0f.jpg'],
   [89,'Sítio','São José dos Campos','SP','1.650.000','a39da82ed289eeaddb79dfa9905e4375.jpg'],
   [147,'Sítio','Santa Branca','SP','1.680.000','8887a264f3bedd836d21bbe6bd471d11.jpg'],
   [10,'Fazenda','Cachoeira Paulista','SP','2.500.000','feabf282bc906f81201760650cada21f.jpg'],
-  [65,'Sítio','São José dos Campos','SP','2.500.000','d5272136d7af6f2a37080b13c7aaa51f.jpg'],
   [166,'Fazenda','Caçapava','SP','3.000.000','b3602b87894a8ac006fb4afd06b3ab4c.jpg'],
   [168,'Sítio','Jacareí','SP','3.000.000','547bf8c2d259b90df9de13c5707e81d2.jpg'],
   [113,'Sítio','São José dos Campos','SP','3.800.000','813c505f0541b7b86fe11f9cf016b388.jpg'],
@@ -682,7 +678,6 @@ const imoveis = [
   [21,'Fazenda','Santa Isabel','SP','6.500.000','7c9e206496748f5b4a8de8fc733f72ae.jpg'],
   [30,'Fazenda','São José dos Campos','SP','6.500.000','3b05c3a40ed6f5c6b6a3a2932bd7e7c0.jpg'],
   [36,'Haras','Caçapava','SP','11.000.000','d60f218e9871d355becc81b2615b3fa1.jpg'],
-  [149,'Fazenda','Caçapava','SP','12.500.000','ae25ee6a487699bc1b2200612b655ad1.jpg'],
   [8,'Fazenda','São José dos Campos','SP','20.000.000','b29d5140f3b393517d67799027b7f555.jpg'],
   [127,'Fazenda','São José dos Campos','SP','23.000.000','663881576c9f44715339097f3dff5520.jpeg'],
   [137,'Fazenda','Jacareí','SP','28.000.000','cace1f127f5dd9422fdf92009ebffe40.jpg'],
@@ -799,7 +794,7 @@ function render(){
   let lista = imoveis.filter(im => filtro==='Todos' || im.tipo===filtro);
   if (ordem==='menor') lista.sort((a,b)=>a.valor-b.valor);
   else if (ordem==='maior') lista.sort((a,b)=>b.valor-a.valor);
-  else lista.sort((a,b)=>(b.destaque-a.destaque)||(a.ordem-b.ordem));
+  else lista.sort((a,b)=>((b.tipo==='Fazenda')-(a.tipo==='Fazenda'))||(b.destaque-a.destaque)||(a.ordem-b.ordem)); /* fazendas sempre primeiro */
   const mostrar = lista.slice(0, visiveis);
   $cards.innerHTML = mostrar.length ? mostrar.map(im => `
     <article class="card">
