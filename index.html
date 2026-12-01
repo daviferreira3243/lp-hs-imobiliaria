@@ -222,8 +222,30 @@ header:not(.solido) .nav-links a{color:#fff}
 .local svg{width:15px;height:15px;color:var(--terra)}
 .preco{font-family:var(--serif);font-size:1.5rem;color:var(--verde);font-weight:700;margin:14px 0 16px}
 .preco small{font-family:var(--sans);font-size:.75rem;color:var(--texto-suave);font-weight:500;display:block;letter-spacing:.06em;text-transform:uppercase}
-.card-acoes{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:auto}
+.card-acoes{display:grid;grid-template-columns:1fr;gap:10px;margin-top:auto}
 .card-acoes .btn{padding:12px 16px;font-size:.92rem}
+.card-acoes2{display:grid;grid-template-columns:auto 1fr;gap:inherit}
+.card-acoes2 .btn{white-space:nowrap}
+/* ===== Painel lateral com a descrição do imóvel ===== */
+.desc-fundo{position:fixed;inset:0;z-index:9998;background:rgba(10,16,9,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+.desc-fundo.aberto{opacity:1;pointer-events:auto}
+.desc-painel{position:fixed;top:0;right:0;bottom:0;z-index:9999;width:min(560px,100%);background:#fff;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s ease;box-shadow:-20px 0 50px rgba(0,0,0,.25)}
+.desc-painel.aberto{transform:none}
+.desc-topo{display:flex;gap:14px;align-items:flex-start;padding:22px 24px 16px;border-bottom:1px solid #ece5d6}
+.desc-topo img{width:92px;height:70px;object-fit:cover;border-radius:10px;flex:none}
+.desc-topo h3{font-size:1.2rem;margin:0 0 4px;color:var(--verde-noite)}
+.desc-topo p{margin:0;font-size:.88rem;color:var(--texto-suave)}
+.desc-topo .desc-preco{font-family:var(--serif);font-weight:700;color:var(--verde);font-size:1.15rem;margin-top:4px}
+.desc-fechar{margin-left:auto;flex:none;width:40px;height:40px;border:0;border-radius:50%;background:#f1ece1;color:var(--verde-noite);font-size:1.4rem;line-height:1;cursor:pointer}
+.desc-fechar:hover{background:#e6dfcf}
+.desc-corpo{flex:1;overflow-y:auto;padding:20px 24px 28px;font-size:.95rem;line-height:1.65;color:var(--texto);overscroll-behavior:contain}
+.desc-corpo p{margin:0 0 12px}
+.desc-corpo ul,.desc-corpo ol{margin:0 0 14px;padding-left:20px}
+.desc-corpo li{margin-bottom:6px}
+.desc-corpo strong{color:var(--verde-noite)}
+.desc-pe{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px 24px 18px;border-top:1px solid #ece5d6;background:#fbf9f4}
+.desc-pe .btn{padding:13px 18px;font-size:.95rem}
+@media(max-width:640px){.desc-topo{padding:16px 16px 12px}.desc-topo img{width:72px;height:56px}.desc-corpo{padding:16px}.desc-pe{padding:12px 16px 16px}}
 .mais-wrap{text-align:center;margin-top:36px}
 .sem-res{text-align:center;color:var(--texto-suave);padding:30px}
 
@@ -458,7 +480,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2>Segurança jurídica do primeiro contato à escritura</h2>
       <p class="lead">Comprar terra exige cuidado. Conferimos a documentação da propriedade para que você feche negócio com tranquilidade.</p>
       <div class="docs">
-        <div class="doc"><svg><use href="#i-doc"/></svg><div><b>Escritura</b><span>Matrícula registrada em cartório</span></div></div>
+        <div class="doc"><svg><use href="#i-doc"/></svg><div><b>Escritura</b><span>Escritura registrada na matrícula</span></div></div>
         <div class="doc"><svg><use href="#i-doc"/></svg><div><b>GEO</b><span>Georreferenciamento do imóvel</span></div></div>
         <div class="doc"><svg><use href="#i-doc"/></svg><div><b>CAR</b><span>Cadastro Ambiental Rural</span></div></div>
         <div class="doc"><svg><use href="#i-doc"/></svg><div><b>CCIR</b><span>Certificado de Cadastro de Imóvel Rural</span></div></div>
@@ -649,6 +671,7 @@ window.dataLayer = window.dataLayer || [];
 function rastrear(rotulo){
   /* Abrir fotos/galeria NÃO é contato: vai para um evento separado, para não contar como conversão */
   if (/^fotos?-/.test(rotulo)){ window.dataLayer.push({event:'ver_fotos', botao:rotulo}); return; }
+  if (/^descricao-/.test(rotulo)){ window.dataLayer.push({event:'ver_descricao', botao:rotulo}); return; }
   window.dataLayer.push({event:'clique_whatsapp', botao:rotulo});
   if (window.fbq) fbq('track','Contact',{content_name:rotulo});
 }
@@ -827,11 +850,58 @@ function render(){
         <div class="preco"><small>Valor de venda</small>R$ ${im.preco}</div>
         <div class="card-acoes">
           <a class="btn btn-wa" href="${wa(msgImovel(im))}" target="_blank" rel="noopener" data-rastreio="imovel-ref-${im.ref}"><svg class="ico"><use href="#i-wa"/></svg>Tenho interesse</a>
-          <button class="btn btn-linha ver-fotos" type="button" data-ref="${im.ref}" data-rastreio="fotos-ref-${im.ref}" aria-label="Ver as fotos do imóvel REF ${im.ref}">Fotos</button>
+          <div class="card-acoes2">
+            <button class="btn btn-linha ver-fotos" type="button" data-ref="${im.ref}" data-rastreio="fotos-ref-${im.ref}" aria-label="Ver as fotos do imóvel REF ${im.ref}">Fotos</button>
+            <button class="btn btn-linha ver-desc" type="button" data-ref="${im.ref}" data-rastreio="descricao-ref-${im.ref}" aria-label="Ler a descrição do imóvel REF ${im.ref}">Descrição do imóvel</button>
+          </div>
         </div>
       </div>
     </article>`).join('') : '<p class="sem-res">Nenhum imóvel nesta categoria no momento.</p>';
   $mais.style.display = lista.length > visiveis ? '' : 'none';
+}
+
+/* ===== Descrição do imóvel: painel lateral (textos em descricoes.json, copiados das fichas do site) ===== */
+let DESCR = null, DP = null, DF = null;
+function carregarDescricoes(){
+  if (!DESCR) DESCR = fetch('descricoes.json').then(r => r.json()).catch(() => ({}));
+  return DESCR;
+}
+function montarPainel(){
+  if (DP) return;
+  DF = document.createElement('div'); DF.className = 'desc-fundo';
+  DP = document.createElement('aside'); DP.className = 'desc-painel';
+  DP.setAttribute('role','dialog'); DP.setAttribute('aria-modal','true'); DP.setAttribute('aria-label','Descrição do imóvel');
+  DP.innerHTML = `<div class="desc-topo"><img alt=""><div><h3></h3><p></p><div class="desc-preco"></div></div>
+      <button class="desc-fechar" type="button" aria-label="Fechar descrição">&times;</button></div>
+    <div class="desc-corpo"></div>
+    <div class="desc-pe"><a class="btn btn-wa desc-wa" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Tenho interesse</a>
+      <button class="btn btn-linha desc-fotos" type="button">Fotos</button></div>`;
+  document.body.append(DF, DP);
+  DF.addEventListener('click', fecharDescricao);
+  DP.querySelector('.desc-fechar').addEventListener('click', fecharDescricao);
+  DP.querySelector('.desc-fotos').addEventListener('click', () => { const r = +DP.dataset.ref; fecharDescricao(); rastrear('fotos-desc-ref-' + r); abrirGaleria(r, 0); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && DP.classList.contains('aberto')) fecharDescricao(); });
+}
+async function abrirDescricao(ref){
+  const im = imoveis.find(x => x.ref === ref); if (!im) return;
+  montarPainel();
+  DP.dataset.ref = ref;
+  DP.querySelector('.desc-topo img').src = 'ref-' + ref + '.webp';
+  DP.querySelector('.desc-topo h3').textContent = `${nomeTipo(im.tipo)} em ${im.cidade}`;
+  DP.querySelector('.desc-topo p').textContent = `${im.cidade} – ${im.uf} · REF ${im.ref}`;
+  DP.querySelector('.desc-preco').textContent = 'R$ ' + im.preco;
+  const w = DP.querySelector('.desc-wa'); w.href = wa(msgImovel(im)); w.dataset.rastreio = 'whats-descricao-ref-' + ref;
+  const corpo = DP.querySelector('.desc-corpo');
+  corpo.innerHTML = '<p>Carregando a descrição…</p>'; corpo.scrollTop = 0;
+  DF.classList.add('aberto'); DP.classList.add('aberto'); document.body.style.overflow = 'hidden';
+  DP.querySelector('.desc-fechar').focus();
+  const d = await carregarDescricoes();
+  if (+DP.dataset.ref !== ref) return;
+  corpo.innerHTML = d[ref] || '<p>A descrição completa deste imóvel está com o corretor. Clique em “Tenho interesse” que enviamos todos os detalhes pelo WhatsApp.</p>';
+}
+function fecharDescricao(){
+  if (!DP) return;
+  DF.classList.remove('aberto'); DP.classList.remove('aberto'); document.body.style.overflow = '';
 }
 
 /* cliques do carrossel e da galeria (delegados, porque os cards sao redesenhados) */
@@ -840,6 +910,8 @@ $cards.addEventListener('click', e => {
   if (nav){ const car = nav.closest('.carrossel'); irPara(car, +car.dataset.i + (nav.classList.contains('cnext') ? 1 : -1)); return; }
   const dot = e.target.closest('.cdot');
   if (dot){ irPara(dot.closest('.carrossel'), +dot.dataset.i); return; }
+  const vd = e.target.closest('.ver-desc');
+  if (vd){ abrirDescricao(+vd.dataset.ref); return; }
   const vf = e.target.closest('.ver-fotos');
   if (vf){ const car = $cards.querySelector(`.carrossel[data-ref="${vf.dataset.ref}"]`); abrirGaleria(+vf.dataset.ref, car ? +car.dataset.i : 0); return; }
   const foto = e.target.closest('.carrossel .slides');
