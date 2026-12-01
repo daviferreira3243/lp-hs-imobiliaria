@@ -290,6 +290,13 @@ header:not(.solido) .nav-links a{color:#fff}
 .regiao h3{font-size:1.4rem;margin-bottom:8px}
 .regiao p{color:var(--texto-suave);font-size:.93rem;margin-bottom:20px}
 .regiao .btn{margin-top:auto;padding:12px 18px;font-size:.92rem}
+.regiao-wa{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;min-height:44px;font-size:.88rem;font-weight:600;color:var(--verde);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.regiao-wa .ico{width:16px;height:16px}
+.reg-n{opacity:.8;font-weight:500}
+.filtro-regiao{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:-8px 0 24px;font-size:.92rem;color:var(--texto-suave)}
+.filtro-regiao[hidden]{display:none}
+.filtro-regiao b{color:var(--verde-noite)}
+.filtro-regiao button{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--verde);background:#fff;color:var(--verde);font-weight:600;font-family:var(--sans);cursor:pointer}
 
 /* Depoimentos */
 .depo{background:var(--creme-2)}
@@ -475,6 +482,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
   <div class="container">
+    <div class="filtro-regiao" id="filtro-regiao" hidden>Mostrando imóveis em <b id="filtro-regiao-nome"></b><button type="button" id="limpar-regiao">✕ Ver todas as regiões</button></div>
     <div class="cards" id="cards"></div>
     <div class="mais-wrap">
       <button class="btn btn-linha" id="ver-mais">Ver mais imóveis</button>
@@ -538,17 +546,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="regiao">
       <h3>Vale do Paraíba (SP)</h3>
       <p>São José dos Campos, Taubaté, Jacareí, Caçapava, Paraibuna, Cunha, São Luiz do Paraitinga, Lorena, Cruzeiro, Monteiro Lobato, Santo Antônio do Pinhal e região.</p>
-      <a class="btn btn-verde" data-evento="regiao-vale" data-wa="Olá! Procuro imóvel rural na região do VALE DO PARAÍBA (SP). Pode me enviar opções?"><svg class="ico"><use href="#i-wa"/></svg>Imóveis no Vale</a>
+      <button class="btn btn-verde ver-regiao" type="button" data-uf="SP" data-nome="Vale do Paraíba (SP)" data-rastreio="regiao-ver-vale">Ver imóveis no Vale <span class="reg-n" data-uf="SP"></span></button>
+      <a class="regiao-wa" data-evento="regiao-vale" data-wa="Olá! Procuro imóvel rural na região do VALE DO PARAÍBA (SP). Pode me enviar opções?"><svg class="ico"><use href="#i-wa"/></svg>ou fale com o corretor sobre esta região</a>
     </div>
     <div class="regiao">
       <h3>Sul de Minas (MG)</h3>
       <p>Bocaina de Minas, Cruzília e arredores: terras produtivas, nascentes e clima de serra.</p>
-      <a class="btn btn-verde" data-evento="regiao-mg" data-wa="Olá! Procuro imóvel rural no SUL DE MINAS (MG). Pode me enviar opções?"><svg class="ico"><use href="#i-wa"/></svg>Imóveis em Minas</a>
+      <button class="btn btn-verde ver-regiao" type="button" data-uf="MG" data-nome="Sul de Minas (MG)" data-rastreio="regiao-ver-mg">Ver imóveis em Minas <span class="reg-n" data-uf="MG"></span></button>
+      <a class="regiao-wa" data-evento="regiao-mg" data-wa="Olá! Procuro imóvel rural no SUL DE MINAS (MG). Pode me enviar opções?"><svg class="ico"><use href="#i-wa"/></svg>ou fale com o corretor sobre esta região</a>
     </div>
     <div class="regiao">
       <h3>Resende e Sul Fluminense (RJ)</h3>
       <p>Propriedades estratégicas entre São Paulo e Rio de Janeiro, próximas à Via Dutra.</p>
-      <a class="btn btn-verde" data-evento="regiao-rj" data-wa="Olá! Procuro imóvel rural na região de RESENDE (RJ). Pode me enviar opções?"><svg class="ico"><use href="#i-wa"/></svg>Imóveis no RJ</a>
+      <button class="btn btn-verde ver-regiao" type="button" data-uf="RJ" data-nome="Resende e Sul Fluminense (RJ)" data-rastreio="regiao-ver-rj">Ver imóveis no RJ <span class="reg-n" data-uf="RJ"></span></button>
+      <a class="regiao-wa" data-evento="regiao-rj" data-wa="Olá! Procuro imóvel rural na região de RESENDE (RJ). Pode me enviar opções?"><svg class="ico"><use href="#i-wa"/></svg>ou fale com o corretor sobre esta região</a>
     </div>
   </div>
 </section>
@@ -683,6 +694,7 @@ function rastrear(rotulo){
   /* Abrir fotos/galeria NÃO é contato: vai para um evento separado, para não contar como conversão */
   if (/^fotos?-/.test(rotulo)){ window.dataLayer.push({event:'ver_fotos', botao:rotulo}); return; }
   if (/^descricao-/.test(rotulo)){ window.dataLayer.push({event:'ver_descricao', botao:rotulo}); return; }
+  if (/^regiao-ver-/.test(rotulo)){ window.dataLayer.push({event:'ver_regiao', botao:rotulo}); return; }
   window.dataLayer.push({event:'clique_whatsapp', botao:rotulo});
   if (window.fbq) fbq('track','Contact',{content_name:rotulo});
 }
@@ -836,11 +848,11 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft') lbIr(lbI - 1);
 });
 
-let filtro = 'Todos', ordem = 'destaque', visiveis = POR_PAGINA;
+let filtro = 'Todos', ordem = 'destaque', visiveis = POR_PAGINA, regiao = '';  /* regiao = UF ('SP','MG','RJ') ou '' para todas */
 const $cards = document.getElementById('cards'), $mais = document.getElementById('ver-mais');
 
 function render(){
-  let lista = imoveis.filter(im => filtro==='Todos' || im.tipo===filtro);
+  let lista = imoveis.filter(im => (filtro==='Todos' || im.tipo===filtro) && (!regiao || im.uf===regiao));
   if (ordem==='menor') lista.sort((a,b)=>a.valor-b.valor);
   else if (ordem==='maior') lista.sort((a,b)=>b.valor-a.valor);
   else lista.sort((a,b)=>((b.tipo==='Fazenda')-(a.tipo==='Fazenda'))||(b.destaque-a.destaque)||(a.ordem-b.ordem)); /* fazendas sempre primeiro */
@@ -975,6 +987,22 @@ Pode me enviar opções?`;
   link.style.display = 'none';
   document.body.appendChild(link); link.click(); link.remove();
 });
+
+/* Regiões: o botão filtra a lista pelo estado e rola até os imóveis */
+document.querySelectorAll('.reg-n').forEach(el => { el.textContent = '(' + imoveis.filter(i => i.uf === el.dataset.uf).length + ')'; });
+const $fr = document.getElementById('filtro-regiao');
+function definirRegiao(uf, nome){
+  regiao = uf; visiveis = POR_PAGINA;
+  filtro = 'Todos';
+  document.querySelectorAll('.filtro').forEach(x => x.classList.toggle('ativo', x.dataset.tipo === 'Todos'));
+  $fr.hidden = !uf; document.getElementById('filtro-regiao-nome').textContent = nome || '';
+  render();
+}
+document.querySelectorAll('.ver-regiao').forEach(b => b.addEventListener('click', () => {
+  definirRegiao(b.dataset.uf, b.dataset.nome);
+  document.getElementById('imoveis').scrollIntoView({behavior:'smooth'});
+}));
+document.getElementById('limpar-regiao').addEventListener('click', () => definirRegiao('', ''));
 
 /* Chamada final: só baixa a foto de fundo quando a seção está chegando na tela */
 (() => {
