@@ -15,9 +15,11 @@
 <meta name="twitter:image" content="https://lp.hsimoveisrurais.com.br/og.jpg">
 <meta name="theme-color" content="#2c4425">
 <link rel="icon" href="logo.jpg">
+<link rel="preload" as="image" href="hero-mobile.webp" media="(max-width:700px)">
+<link rel="preload" as="image" href="hero.webp" media="(min-width:701px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -115,6 +117,7 @@ header:not(.solido) .nav-links a{color:#fff}
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;color:#fff;padding:120px 0 80px;
   background:linear-gradient(180deg,rgba(20,31,17,.55) 0%,rgba(20,31,17,.35) 40%,rgba(20,31,17,.85) 100%),
   url('hero.webp') center/cover no-repeat;}
+@media(max-width:700px){.hero{background-image:linear-gradient(180deg,rgba(20,31,17,.55) 0%,rgba(20,31,17,.35) 40%,rgba(20,31,17,.85) 100%),url('hero-mobile.webp')}}
 /* TODO FOTO: trocar a imagem do hero por uma foto de drone em alta resolução (1920px+) enviada pelo cliente */
 .hero-grid{display:grid;gap:40px;align-items:center}
 @media(min-width:960px){.hero-grid{grid-template-columns:1.55fr 1fr}}
@@ -322,7 +325,8 @@ details p{padding:0 22px 18px;color:var(--texto-suave)}
 
 /* CTA final + rodapé */
 .cta-final{text-align:center;padding:90px 0;color:#fff;
-  background:linear-gradient(rgba(20,31,17,.78),rgba(20,31,17,.85)),url('cta-final.webp') center/cover}
+  background:var(--verde-noite) center/cover}
+.cta-final.bg-ok{background-image:linear-gradient(rgba(20,31,17,.78),rgba(20,31,17,.85)),url('cta-final.webp')}
 .cta-final h2{color:#fff}
 .cta-final p{opacity:.85;margin:0 auto 30px;max-width:560px}
 footer{background:var(--verde-noite);color:rgba(255,255,255,.78);padding:56px 0 100px;font-size:.92rem}
@@ -390,12 +394,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span><svg><use href="#i-check"/></svg>CRECI-SP 38.654-J</span>
     </div>
     <div class="corretor-mini">
-      <img src="corretores.webp" alt="Suely, do comercial, e Henrique, corretor da HS Imóveis Rurais">
+      <img src="corretores-mini.webp" alt="Suely, do comercial, e Henrique, corretor da HS Imóveis Rurais" width="180" height="148">
       <div class="mini-nomes"><div><b>Suely</b><span>Comercial</span></div><div><b>Henrique</b><span>Corretor · CRECI 49.561-F</span></div></div>
     </div>
    </div>
    <figure class="corretor">
-     <div class="corretor-foto"><img src="corretores.webp" alt="Suely, do comercial, e Henrique, corretor responsável da HS Imóveis Rurais"></div>
+     <div class="corretor-foto"><img id="foto-corretores" data-src="corretores.webp" alt="Suely, do comercial, e Henrique, corretor responsável da HS Imóveis Rurais" width="820" height="676"></div>
+     <script>/* foto grande só no computador (no celular essa área fica escondida e não precisa baixar) */
+     (() => { const mq = matchMedia('(min-width:960px)'), f = document.getElementById('foto-corretores');
+       const ver = () => { if (mq.matches && !f.src) f.src = f.dataset.src; }; ver(); mq.addEventListener('change', ver); })();</script>
      <figcaption class="etq etq-suely"><b>Suely</b><span>Comercial</span></figcaption>
      <figcaption class="etq etq-henrique"><b>Henrique</b><span>Corretor responsável · CRECI 49.561-F</span></figcaption>
    </figure>
@@ -968,6 +975,14 @@ Pode me enviar opções?`;
   link.style.display = 'none';
   document.body.appendChild(link); link.click(); link.remove();
 });
+
+/* Chamada final: só baixa a foto de fundo quando a seção está chegando na tela */
+(() => {
+  const cta = document.querySelector('.cta-final'); if (!cta) return;
+  if (!('IntersectionObserver' in window)) { cta.classList.add('bg-ok'); return; }
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { cta.classList.add('bg-ok'); io.disconnect(); } }, {rootMargin: '600px'});
+  io.observe(cta);
+})();
 
 /* Header sólido ao rolar + ano */
 const header = document.getElementById('topo');
