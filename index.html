@@ -371,6 +371,59 @@ footer li{list-style:none;margin-bottom:8px}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25);animation:pulso 2.4s infinite}
 .wa-float svg{width:32px;height:32px;color:#fff}
 @keyframes pulso{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+/* Destaques (carrossel horizontal, só no celular) + barra fixa do celular */
+.destaques{display:none}
+.barra-cel{display:none}
+@media(max-width:700px){
+  section{padding:52px 0}
+  /* 1. Hero compacto: o 1º imóvel já aparece na primeira tela */
+  .hero{min-height:auto;padding:96px 0 26px}
+  .hero h1{font-size:1.85rem;margin-bottom:16px}
+  .hero p{display:none}
+  .hero-ctas{gap:10px}
+  .hero-ctas .btn{flex:1 1 100%;padding:13px 20px}
+  .hero-selos{margin-top:16px;gap:6px 14px;font-size:.8rem}
+  .hero-selos svg{width:15px;height:15px}
+  .corretor-mini{margin-top:14px}
+  .corretor-mini img{height:56px}
+  /* 2. Destaques logo abaixo do hero */
+  .destaques{display:block;background:var(--creme-2);padding:18px 0 14px}
+  .dest-topo{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+  .dest-topo h2{font-size:1.2rem;margin:0}
+  .dest-topo a{font-size:.85rem;font-weight:600;color:var(--verde);text-decoration:underline}
+  .dest-lista{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 8px;margin:0 -20px;scrollbar-width:none}
+  .dest-lista::-webkit-scrollbar{display:none}
+  .dest{flex:0 0 72%;scroll-snap-align:start;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(28,43,24,.12);border:0;padding:0;text-align:left;font-family:var(--sans);color:var(--texto);cursor:pointer}
+  .dest-img{display:block;position:relative;aspect-ratio:16/10;background:#d9d2c0}
+  .dest-img img{width:100%;height:100%;object-fit:cover}
+  .dest-img .ref{top:8px;right:8px;font-size:.68rem;padding:3px 8px}
+  .dest-c{display:block;padding:10px 12px 12px}
+  .dest-c b{display:block;font-family:var(--serif);font-size:1.15rem;color:var(--verde)}
+  .dest-c span{display:block;font-size:.82rem;color:var(--texto-suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* 6. Números de autoridade em faixa mais baixa */
+  .autoridade{padding:18px 0}
+  .aut-grid{gap:12px}
+  .aut-num{font-size:1.5rem}
+  .aut-txt{font-size:.78rem;margin-top:3px}
+  /* 4. Filtros numa linha só, deslizando para o lado */
+  .filtros{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:20px -20px 14px;padding:0 20px 4px;scrollbar-width:none}
+  .filtros::-webkit-scrollbar{display:none}
+  .filtro{flex:none;min-height:40px;padding:8px 15px}
+  .ordem{margin-bottom:18px}
+  /* 3. Cards mais enxutos: preço e local logo abaixo da foto */
+  .cards{gap:16px}
+  .card-c{padding:14px 16px 16px}
+  .card h3{font-size:1.12rem}
+  .preco{font-size:1.35rem;margin:8px 0 12px}
+  .card-acoes{gap:8px}
+  .card-acoes .btn{padding:11px 14px;font-size:.9rem}
+  /* 5. Barra fixa no rodapé (substitui o botão redondo no celular) */
+  .wa-float{display:none}
+  .barra-cel{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(247,243,234,.97);box-shadow:0 -4px 18px rgba(0,0,0,.12);transform:translateY(110%);transition:transform .25s}
+  .barra-cel.visivel{transform:none}
+  .barra-cel .btn{padding:12px 10px;font-size:.92rem;gap:8px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -434,6 +487,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
    </figure>
   </div>
 </section>
+
+<!-- DESTAQUES (só no celular): cards preenchidos pelo script com os imóveis marcados como destaque -->
+<div class="destaques" aria-label="Imóveis em destaque">
+  <div class="container">
+    <div class="dest-topo"><h2>Destaques</h2><a href="#imoveis">Ver todos</a></div>
+    <div class="dest-lista" id="dest-lista"></div>
+  </div>
+</div>
 
 <!-- 2. AUTORIDADE -->
 <div class="autoridade">
@@ -695,6 +756,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 <a class="wa-float" data-evento="flutuante" data-wa="Olá! Vim pelo site da HS Imóveis Rurais e gostaria de atendimento." aria-label="Falar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
+<!-- Barra fixa do celular (aparece depois do hero; no computador fica escondida) -->
+<div class="barra-cel" id="barra-cel">
+  <a class="btn btn-linha" href="#imoveis">Ver imóveis</a>
+  <a class="btn btn-wa" data-evento="barra-celular" data-wa="Olá! Vim pelo site da HS Imóveis Rurais e gostaria de atendimento."><svg class="ico"><use href="#i-wa"/></svg>WhatsApp</a>
+</div>
 
 <script>
 /* ===== CONFIGURAÇÃO ===== */
@@ -1022,7 +1088,6 @@ Pode me enviar opções?`;
 const FAIXAS = [['ate-1mi','Até R$ 1 milhão'],['1-3mi','De R$ 1 a 3 milhões'],['3-7mi','De R$ 3 a 7 milhões'],['acima-7mi','Acima de R$ 7 milhões'],['nao-informado','Prefiro não informar']];
 const CONTEXTO = {'tipo-fazenda':'de fazendas','tipo-sitio':'de sítios','tipo-chacara':'de chácaras','tipo-haras':'de haras',
   'regiao-vale':'no Vale do Paraíba (SP)','regiao-mg':'no Sul de Minas (MG)','regiao-rj':'na região de Resende (RJ)'};
-const GRUPOS = [['Fazenda','Fazendas'],['Haras','Haras'],['Sítio','Sítios'],['Chácara','Chácaras'],['Áreas','Áreas']];
 let FW = null, FWF = null, fwOrigem = '', fwVoltar = null;
 const sugestoes = () => 'Ainda não escolhi – quero sugestões' + (CONTEXTO[fwOrigem] ? ' ' + CONTEXTO[fwOrigem] : '');
 
@@ -1031,17 +1096,12 @@ function montarFormWhats(){
   FWF = document.createElement('div'); FWF.className = 'fw-fundo';
   FW = document.createElement('div'); FW.className = 'fw';
   FW.setAttribute('role','dialog'); FW.setAttribute('aria-modal','true'); FW.setAttribute('aria-labelledby','fw-tit');
-  const grupos = GRUPOS.map(([tipo, rotulo]) => {
-    const lista = imoveis.filter(i => i.tipo === tipo).sort((a, b) => a.valor - b.valor);
-    if (!lista.length) return '';
-    return `<optgroup label="${rotulo}">` + lista.map(i => `<option value="${i.ref}">REF ${i.ref} – ${i.cidade}/${i.uf} – R$ ${i.preco}</option>`).join('') + '</optgroup>';
-  }).join('');
   FW.innerHTML = `<button class="fw-fechar" type="button" aria-label="Fechar">&times;</button>
     <h3 id="fw-tit">Antes de abrir o WhatsApp</h3>
     <p class="fw-sub">Conte rapidinho o que você procura. Assim o corretor já responde com as opções certas.</p>
     <form>
       <label>Seu nome<input name="nome" required maxlength="60" autocomplete="name"></label>
-      <label>Imóvel de interesse<select name="imovel" required><option value="" disabled selected>Selecione</option><option value="sugestoes"></option>${grupos}</select></label>
+      <label>Qual fazenda te interessou? <span>(coloque também a REF se quiser)</span><input name="imovel" maxlength="120" placeholder="Ex.: fazenda em Cunha, REF 131" autocomplete="off"></label>
       <label>Quanto pretende investir?<select name="faixa" required><option value="" disabled selected>Selecione</option>${FAIXAS.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>
       <label>E-mail <span>(opcional)</span><input name="email" type="email" maxlength="80" autocomplete="email"></label>
       <button type="submit" class="btn btn-wa"><svg class="ico"><use href="#i-wa"/></svg>Continuar no WhatsApp</button>
@@ -1063,13 +1123,20 @@ function montarFormWhats(){
     e.preventDefault();
     const f = new FormData(e.target);
     const nome = f.get('nome').trim(), email = f.get('email').trim();
-    const im = imoveis.find(i => String(i.ref) === f.get('imovel'));
+    const texto = f.get('imovel').trim();
+    /* Se a pessoa digitou uma REF que existe ("REF 131", "ref131" ou só "131"), a mensagem leva os dados do imóvel */
+    const m = /ref\W*(\d{1,4})/i.exec(texto) || /^(\d{1,4})$/.exec(texto);
+    const im = m ? imoveis.find(i => String(i.ref) === m[1]) : null;
     const faixa = FAIXAS.find(([v]) => v === f.get('faixa'));
-    const interesse = im ? `REF ${im.ref} – ${nomeTipo(im.tipo)} em ${im.cidade}/${im.uf} (R$ ${im.preco})` : sugestoes().replace('Ainda', 'ainda');
+    const dadosIm = im ? `REF ${im.ref} – ${nomeTipo(im.tipo)} em ${im.cidade}/${im.uf} (R$ ${im.preco})` : '';
+    const interesse = !texto ? sugestoes().replace('Ainda', 'ainda')
+      : im && texto.replace(/\s/g, '').length <= 7 ? dadosIm           /* digitou só a REF */
+      : texto + (im ? ` [${dadosIm}]` : '');
     const msg = `Olá! Sou ${nome} e vim pelo site da HS Imóveis Rurais.
 • Interesse: ${interesse}
 • Investimento: ${faixa[1]}` + (email ? `\n• E-mail: ${email}` : '') + `\nPode me ajudar?`;
-    rastrear('form-' + fwOrigem, {fazenda_ref: im ? String(im.ref) : 'sugestoes', faixa: faixa[0]});
+    /* O texto digitado nunca vai para o GA4: só a REF (se reconhecida), "texto" ou "vazio" */
+    rastrear('form-' + fwOrigem, {fazenda_ref: im ? String(im.ref) : (texto ? 'texto' : 'vazio'), faixa: faixa[0]});
     /* Link de verdade (e não window.open), como na busca personalizada, para o GTM reconhecer o clique em wa.me */
     const link = document.createElement('a');
     link.href = wa(msg); link.target = '_blank'; link.rel = 'noopener';
@@ -1082,7 +1149,6 @@ function montarFormWhats(){
 function abrirFormWhats(origem, msgOriginal){
   montarFormWhats();
   fwOrigem = origem; fwVoltar = document.activeElement;
-  FW.querySelector('option[value="sugestoes"]').textContent = sugestoes();
   FW.querySelector('.fw-pular').href = wa(msgOriginal);
   window.dataLayer.push({event:'abrir_formulario', botao:origem, fazenda_ref:undefined, faixa:undefined});
   FWF.classList.add('aberto'); FW.classList.add('aberto'); document.body.style.overflow = 'hidden';
@@ -1119,7 +1185,21 @@ document.getElementById('limpar-regiao').addEventListener('click', () => definir
 
 /* Header sólido ao rolar + ano */
 const header = document.getElementById('topo');
-const onScroll = () => header.classList.toggle('solido', scrollY > 40);
+/* Destaques do celular: tocar abre a descrição (com o botão "Tenho interesse", que já leva a REF) */
+const $dest = document.getElementById('dest-lista');
+$dest.innerHTML = imoveis.filter(im => im.destaque).map(im => `
+  <button class="dest" type="button" data-ref="${im.ref}" data-rastreio="descricao-destaque-ref-${im.ref}" aria-label="Ver o imóvel REF ${im.ref}">
+    <span class="dest-img"><img src="ref-${im.ref}.webp" alt="${nomeTipo(im.tipo)} em ${im.cidade}" loading="lazy"><span class="ref">REF ${im.ref}</span></span>
+    <span class="dest-c"><b>R$ ${im.preco}</b><span>${nomeTipo(im.tipo)} · ${im.cidade}/${im.uf}</span></span>
+  </button>`).join('');
+$dest.addEventListener('click', e => { const d = e.target.closest('.dest'); if (d) abrirDescricao(+d.dataset.ref); });
+
+/* Barra fixa do celular: aparece depois que o visitante passa do hero */
+const $barra = document.getElementById('barra-cel'), $hero = document.querySelector('.hero');
+const onScroll = () => {
+  header.classList.toggle('solido', scrollY > 40);
+  $barra.classList.toggle('visivel', scrollY > $hero.offsetHeight - 120);
+};
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
 document.getElementById('ano').textContent = new Date().getFullYear();
 document.getElementById('total-imoveis').textContent = imoveis.length;
