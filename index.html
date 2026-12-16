@@ -425,13 +425,28 @@ footer li{list-style:none;margin-bottom:8px}
   .filtros::-webkit-scrollbar{display:none}
   .filtro{flex:none;min-height:40px;padding:8px 15px}
   .ordem{margin-bottom:18px}
-  /* 3. Cards mais enxutos: preço e local logo abaixo da foto */
-  .cards{gap:16px}
-  .card-c{padding:14px 16px 16px}
-  .card h3{font-size:1.12rem}
-  .preco{font-size:1.35rem;margin:8px 0 12px}
-  .card-acoes{gap:8px}
-  .card-acoes .btn{padding:11px 14px;font-size:.9rem}
+  /* 3. Cards compactos, 2 por linha: cerca de 4 imóveis por tela */
+  .imoveis .container:not(.center){width:calc(100% - 24px)}
+  .cards{grid-template-columns:1fr 1fr;gap:10px}
+  .card{border-radius:12px}
+  .card-c{padding:9px 9px 10px}
+  .card h3{display:none}
+  .local{font-size:.78rem;gap:3px;line-height:1.3}
+  .local svg{width:12px;height:12px;flex:none}
+  .preco{font-size:1.08rem;margin:3px 0 8px}
+  .preco small{display:none}
+  .badge,.ref{top:7px;font-size:.62rem;padding:3px 7px}
+  .badge{left:7px}.ref{right:7px}
+  .cnav{width:26px;height:26px}.cnav svg{width:14px;height:14px}
+  .cprev{left:5px}.cnext{right:5px}
+  .ccont{display:none}
+  .cdots{bottom:7px}
+  .card-acoes{gap:6px}
+  .card-acoes .btn{padding:9px 6px;font-size:.8rem;gap:5px;box-shadow:none}
+  .card-acoes .ico{width:16px;height:16px}
+  .card-acoes2{grid-template-columns:1fr 1fr}
+  .card-acoes2 .btn{padding:7px 4px;font-size:.74rem;border-width:1px}
+  .card-acoes2 .lg{display:none}
   /* 5. Barra fixa no rodapé (substitui o botão redondo no celular) */
   .wa-float{display:none}
   .barra-cel{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(247,243,234,.97);box-shadow:0 -4px 18px rgba(0,0,0,.12);transform:translateY(110%);transition:transform .25s}
@@ -978,7 +993,7 @@ function render(){
           <a class="btn btn-wa" href="${wa(msgImovel(im))}" target="_blank" rel="noopener" data-rastreio="imovel-ref-${im.ref}"><svg class="ico"><use href="#i-wa"/></svg>Tenho interesse</a>
           <div class="card-acoes2">
             <button class="btn btn-linha ver-fotos" type="button" data-ref="${im.ref}" data-rastreio="fotos-ref-${im.ref}" aria-label="Ver as fotos do imóvel REF ${im.ref}">Fotos</button>
-            <button class="btn btn-linha ver-desc" type="button" data-ref="${im.ref}" data-rastreio="descricao-ref-${im.ref}" aria-label="Ler a descrição do imóvel REF ${im.ref}">Descrição do imóvel</button>
+            <button class="btn btn-linha ver-desc" type="button" data-ref="${im.ref}" data-rastreio="descricao-ref-${im.ref}" aria-label="Ler a descrição do imóvel REF ${im.ref}">Descrição<span class="lg"> do imóvel</span></button>
           </div>
         </div>
       </div>
